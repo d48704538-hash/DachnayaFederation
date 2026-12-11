@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дачная Федерация</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f4f4f0;color:#263328;
+ font-family:Arial,sans-serif;padding-bottom:85px;
+}
+header{
+ background:#183626;color:white;padding:22px 18px;
+ text-align:center;
+}
+header img{width:105px;height:105px;object-fit:contain}
+header h1{font-size:21px;color:#e5ca87;margin:10px 0}
+header p{font-size:11px;color:#c5d3c7}
+main{padding:15px;max-width:600px;margin:auto}
+.card{
+ background:white;border-radius:15px;
+ padding:17px;margin-bottom:14px;
+ box-shadow:0 2px 9px #0000000c;
+}
+h2{font-size:18px;margin:0 0 14px;color:#23452e}
+h3{font-size:15px}
+.muted{color:#7d897e;font-size:12px}
+.hero{text-align:center;padding:25px 15px}
+.hero img{width:145px;height:145px;object-fit:contain}
+.stat{
+ background:#edf2eb;border-radius:10px;
+ padding:13px;margin-top:12px;
+}
+.passport{
+ border:2px solid #c5a85c;border-radius:13px;
+ overflow:hidden;
+}
+.passport-head{
+ background:#183626;color:#f0d99c;
+ text-align:center;padding:16px;
+}
+.passport-body{padding:17px}
+.passport-row{
+ padding:10px 0;border-bottom:1px solid #e8e8df;
+ font-size:13px;
+}
+.passport-row span{color:#879187}
+.status{
+ display:inline-block;padding:6px 10px;
+ border-radius:20px;background:#d9f1df;color:#23633a;
+ font-size:12px;
+}
+.status.suspended{background:#fff0ce;color:#8b641b}
+.status.revoked{background:#f9dddd;color:#a33b3b}
+.tabs{
+ position:fixed;bottom:0;left:0;right:0;
+ background:white;display:flex;justify-content:space-around;
+ padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+ box-shadow:0 -3px 15px #00000012;z-index:5;
+}
+.tabs button{
+ border:0;background:none;color:#718074;
+ font-size:10px;display:flex;flex-direction:column;
+ align-items:center;gap:5px;flex:1;padding:5px 0;
+}
+.tabs button b{font-size:19px}
+.tabs button.active{color:#23613a;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+.const-article{
+ border-bottom:1px solid #e8e8df;padding:13px 0;
+ line-height:1.55;font-size:13px;
+}
+.action{
+ border:0;border-radius:9px;padding:12px;
+ background:#244c32;color:white;font-weight:bold;
+ width:100%;
+}
+input,select{
+ width:100%;padding:12px;border:1px solid #d5ddd3;
+ border-radius:9px;margin:6px 0;background:#fff;
+}
+.citizen{
+ border:1px solid #e5e9e2;border-radius:10px;
+ padding:12px;margin:9px 0;font-size:13px;
+}
+.citizen button{
+ background:#244c32;color:white;border:0;
+ border-radius:7px;padding:9px;
+}
+.hidden{display:none!important}
+.notice{
+ background:#fff6dc;border-radius:9px;
+ padding:12px;font-size:12px;line-height:1.5;
+}
+footer{text-align:center;color:#8c978c;font-size:10px;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <img src="/gerb.png" alt="Герб Дачной Федерации">
+ <h1>ДАЧНАЯ ФЕДЕРАЦИЯ</h1>
+ <p>ЕДИНСТВО · СУВЕРЕНИТЕТ · ПОРЯДОК</p>
+</header>
+
+<main>
+
+<!-- ГЛАВНАЯ -->
+<section id="home" class="page active">
+ <div class="card hero">
+  <img src="/gerb.png" alt="Герб">
+  <h2>Добро пожаловать!</h2>
+  <p class="muted">Цифровой портал Дачной Федерации</p>
+  <div class="stat">🌿 Государственный портал граждан</div>
+ </div>
+
+ <div class="card">
+  <h2>Государственные разделы</h2>
+  <div class="const-article">📘 Конституция Федерации</div>
+  <div class="const-article">🪪 Электронные паспорта</div>
+  <div class="const-article">👑 Президентская администрация</div>
+ </div>
+</section>
+
+<!-- ПАСПОРТ -->
+<section id="passport" class="page">
+ <div class="card">
+  <h2>Мой паспорт</h2>
+  <div id="passportContent">
+   <p class="muted">Загрузка паспорта...</p>
+  </div>
+ </div>
+</section>
+
+<!-- КОНСТИТУЦИЯ -->
+<section id="constitution" class="page">
+ <div class="card">
+  <h2>📘 Конституция Дачной Федерации</h2>
+  <p class="muted">Основной закон Федерации · Проект</p>
+
+  <div class="const-article">
+   <b>Статья 1. Государство</b>
+   <p>Дачная Федерация является самостоятельным игровым и общественным объединением граждан.</p>
+  </div>
+
+  <div class="const-article">
+   <b>Статья 2. Суверенитет</b>
+   <p>Источником внутренней легитимности Федерации являются её граждане и установленные Конституцией правила.</p>
+  </div>
+
+  <div class="const-article">
+   <b>Статья 3. Президент</b>
+   <p>Президент является главой Дачной Федерации и осуществляет предусмотренные Конституцией полномочия.</p>
+  </div>
+
+  <div class="const-article">
+   <b>Статья 4. Гражданство</b>
+   <p>Гражданство предоставляется после регистрации в государственном реестре.</p>
+  </div>
+
+  <div class="const-article">
+   <b>Статья 5. Права граждан</b>
+   <p>Граждане имеют право пользоваться государственным порталом, получать паспорт и знакомиться с законами Федерации.</p>
+  </div>
+
+  <div class="const-article">
+   <b>Статья 6. Обязанности граждан</b>
+   <p>Граждане обязаны соблюдать Конституцию и действующие правила Федерации.</p>
+  </div>
+
+  <div class="const-article">
+   <b>Статья 7. Изменение Конституции</b>
+   <p>Изменения в Конституцию оформляются отдельными государственными актами.</p>
+  </div>
+
+  <div class="notice">
+   Конституция находится в статусе проекта и вступает в силу после официального утверждения.
+  </div>
+ </div>
+</section>
+
+<!-- ГОСПАНЕЛЬ -->
+<section id="government" class="page">
+ <div class="card" id="adminLoading">
+  Проверка президентских полномочий...
+ </div>
+
+ <div class="card hidden" id="adminDenied">
+  <h2>🔒 Доступ запрещён</h2>
+  <p class="muted">Этот раздел доступен только Президенту Федерации.</p>
+ </div>
+
+ <div id="adminPanel" class="hidden">
+  <div class="card">
+   <h2>👑 Государственная панель</h2>
+   <p class="muted" id="presidentInfo"></p>
+   <div class="stat">Всего граждан: <b id="total">0</b></div>
+   <div class="stat">Активных граждан: <b id="active">0</b></div>
+  </div>
+
+  <div class="card">
+   <h2>Реестр граждан</h2>
+   <input id="search" placeholder="Поиск по имени или паспорту">
+   <div id="citizensList"></div>
+  </div>
+
+  <div class="card">
+   <h2>📜 История решений</h2>
+   <div id="logsList"></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<nav class="tabs">
+ <button class="active" data-page="home">
+  <b>⌂</b>Главная
+ </button>
+ <button data-page="passport">
+  <b>▣</b>Паспорт
+ </button>
+ <button data-page="constitution">
+  <b>⚖</b>Конституция
+ </button>
+ <button data-page="government">
+  <b>♛</b>Госпанель
+ </button>
+</nav>
+
+<footer>ДАЧНАЯ ФЕДЕРАЦИЯ · ОФИЦИАЛЬНЫЙ ПОРТАЛ</footer>
+
+<script>
+(() => {
+ const tg = window.Telegram?.WebApp;
+ tg?.ready();
+ tg?.expand();
+
+ const initData = tg?.initData || "";
+ const $ = id => document.getElementById(id);
+ let citizens = [];
+ let authorized = false;
+
+ async function api(url, options = {}) {
+  const response = await fetch(url,{
+   ...options,
+   headers:{
+    "Content-Type":"application/json",
+    "X-Telegram-Init-Data":initData,
+    ...(options.headers || {})
+   }
+  });
+
+  const data = await response.json().catch(()=>({}));
+
+  if(!response.ok)
+   throw new Error(data.detail || "Ошибка сервера");
+
+  return data;
+ }
+
+ function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+   "&":"&amp;","<":"&lt;",">":"&gt;",
+   '"':"&quot;","'":"&#39;"
+  })[c]);
+ }
+
+ function statusName(s) {
+  return {
+   active:"Активный",
+   suspended:"Приостановлен",
+   revoked:"Лишён гражданства"
+  }[s] || s;
+ }
+
+ async function loadPassport() {
+  try {
+   const c = await api("/api/passport");
+   $("passportContent").innerHTML = `
+    <div class="passport">
+     <div class="passport-head">
+      <b>ДАЧНАЯ ФЕДЕРАЦИЯ</b>
+      <div style="font-size:12px;margin-top:8px">ПАСПОРТ ГРАЖДАНИНА</div>
+     </div>
+     <div class="passport-body">
+      <div class="passport-row">
+       <span>Фамилия и имя</span><br>
+       <b>${escapeHtml(c.first_name)} ${escapeHtml(c.last_name)}</b>
+      </div>
+      <div class="passport-row">
+       <span>Номер паспорта</span><br>
+       <b>${escapeHtml(c.passport)}</b>
+      </div>
+      <div class="passport-row">
+       <span>Дата регистрации</span><br>
+       <b>${escapeHtml(c.registered)}</b>
+      </div>
+      <div class="passport-row">
+       <span>Статус гражданства</span><br>
+       <b class="status ${escapeHtml(c.status)}">
+        ${escapeHtml(statusName(c.status))}
+       </b>
+      </div>
+     </div>
+    </div>`;
+  } catch(e) {
+   $("passportContent").innerHTML =
+    `<div class="notice">${escapeHtml(e.message)}<br>
+    Для получения паспорта сначала пройдите регистрацию через бота: /register Имя Фамилия</div>`;
+  }
+ }
+
+ async function loadCitizens() {
+  const data = await api("/api/citizens");
+  citizens = data.citizens;
+  $("total").textContent = data.total;
+  $("active").textContent = data.active;
+  renderCitizens();
+ }
+
+ function renderCitizens() {
+  const q = $("search").value.toLowerCase().trim();
+
+  const filtered = citizens.filter(c =>
+   `${c.first_name} ${c.last_name} ${c.passport}`
+    .toLowerCase().includes(q)
+  );
+
+  $("citizensList").innerHTML = filtered.length
+   ? filtered.map(c=>`
+    <div class="citizen">
+     <b>${escapeHtml(c.first_name)} ${escapeHtml(c.last_name)}</b>
+     <p>Паспорт: ${escapeHtml(c.passport)}</p>
+     <p>Статус: ${escapeHtml(statusName(c.status))}</p>
+     <select id="status-${Number(c.telegram_id)}">
+      <option value="active" ${c.status==="active"?"selected":""}>Активный</option>
+      <option value="suspended" ${c.status==="suspended"?"selected":""}>Приостановлен</option>
+      <option value="revoked" ${c.status==="revoked"?"selected":""}>Лишён гражданства</option>
+     </select>
+     <button data-id="${Number(c.telegram_id)}">Изменить статус</button>
+    </div>`).join("")
+   : '<p class="muted">Граждане не найдены.</p>';
+
+  $("citizensList").querySelectorAll("button[data-id]")
+   .forEach(b=>b.addEventListener("click",()=>{
+    changeStatus(Number(b.dataset.id));
+   }));
+ }
+
+ async function changeStatus(id) {
+  const select = $("status-"+id);
+  const citizen = citizens.find(c=>Number(c.telegram_id)===id);
+
+  if(!citizen || citizen.status===select.value) return;
+
+  if(!confirm("Подтвердить президентское решение?")) return;
+
+  try {
+   await api(`/api/citizens/${id}/status`,{
+    method:"PATCH",
+    body:JSON.stringify({status:select.value})
+   });
+
+   await loadCitizens();
+   await loadLogs();
+   alert("Решение зарегистрировано.");
+  } catch(e) {
+   alert(e.message);
+  }
+ }
+
+ async function loadLogs() {
+  const data = await api("/api/log");
+
+  $("logsList").innerHTML = data.logs.length
+   ? data.logs.map(l=>`
+    <div class="const-article">
+     <b>Решение №${Number(l.id)}</b><br>
+     Гражданин: ${Number(l.citizen_id)}<br>
+     ${escapeHtml(statusName(l.old_status))} →
+     ${escapeHtml(statusName(l.new_status))}<br>
+     <span class="muted">${escapeHtml(l.created_at)}</span>
+    </div>`).join("")
+   : '<p class="muted">Решений пока нет.</p>';
+ }
+
+ async function loadGovernment() {
+  try {
+   const user = await api("/api/me");
+
+   if(!user.is_president) {
+    $("adminLoading").classList.add("hidden");
+    $("adminDenied").classList.remove("hidden");
+    return;
+   }
+
+   authorized = true;
+   $("presidentInfo").textContent =
+    "Президент · Telegram ID: "+user.telegram_id;
+
+   await loadCitizens();
+   await loadLogs();
+
+   $("adminLoading").classList.add("hidden");
+   $("adminPanel").classList.remove("hidden");
+
+  } catch(e) {
+   $("adminLoading").textContent = e.message;
+  }
+ }
+
+ $("search").addEventListener("input",renderCitizens);
+
+ document.querySelectorAll(".tabs button").forEach(button=>{
+  button.addEventListener("click",async()=>{
+   document.querySelectorAll(".tabs button")
+    .forEach(b=>b.classList.remove("active"));
+
+   button.classList.add("active");
+
+   document.querySelectorAll(".page")
+    .forEach(p=>p.classList.remove("active"));
+
+   $(button.dataset.page).classList.add("active");
+
+   if(button.dataset.page==="passport")
+    await loadPassport();
+
+   if(button.dataset.page==="government" && !authorized)
+    await loadGovernment();
+  });
+ });
+
+ if(!initData) {
+  $("passportContent").textContent =
+   "Откройте приложение через Telegram.";
+  $("adminLoading").textContent =
+   "Откройте приложение через Telegram.";
+ }
+})();
+</script>
+
+</body>
+</html>
