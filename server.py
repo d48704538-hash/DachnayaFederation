@@ -141,6 +141,34 @@ async def me(
     }
 
 
+@app.get("/api/passport")
+async def my_passport(
+    x_telegram_init_data: str = Header()
+):
+    user_id = get_user(x_telegram_init_data)
+
+    db = await get_db()
+    try:
+        citizen = await db.fetchrow("""
+            SELECT passport, first_name, last_name,
+                   status, registered
+            FROM citizens
+            WHERE telegram_id=$1
+        """, user_id)
+
+        if not citizen:
+            raise HTTPException(
+                status_code=404,
+                detail="Вы ещё не зарегистрированы"
+            )
+
+        result = dict(citizen)
+        result["registered"] = result["registered"].isoformat()
+        return result
+
+    finally:
+        await db.close()
+
 @app.get("/api/citizens")
 async def citizens(
     x_telegram_init_data: str = Header()
